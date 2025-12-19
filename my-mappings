@@ -1,0 +1,65 @@
+Plug 'preservim/nerdtree'
+Plug 'justinmk/vim-sneak'
+" leader key
+let mapleader = ' '
+
+set ideavim-use-ide-treat-as-text-in-some-places=1
+set ideavim-use-native-shortcuts-in-terminal=0
+
+" redo
+
+noremap U <C-r>
+
+" paste over without overwriting default register
+xnoremap p P
+
+" sync Vim clipboard with OS clipboard
+set clipboard^=unnamed,unnamedplus
+
+" smart line joining
+set ideajoin
+
+"split
+
+map <Bar> <Action>(SplitVertically)
+map \ <Action>(SplitHorizontally)
+
+" map <leader>ww <Action>(Unsplit)
+" map <leader>wa <Action>(UnsplitAll)
+
+" close file
+noremap <leader>c :action CloseContent<CR>
+
+"табы
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+nnoremap <Tab> :action NextTab<CR>
+nnoremap <S-Tab> :action PreviousTab<CR>
+
+"Поиск файла
+nnoremap <leader>ff :action GotoFile<CR>
+
+"folding
+ nnoremap zc :action CollapseRegion<CR>
+ nnoremap zo :action ExpandRegion<CR>
+
+ "hints
+ map <leader>hn :action ToggleInlayHintsGloballyAction<CR>
+
+ "hover
+ map <leader>hv :action ShowHoverInfo<CR>
+
+"files
+map <leader>nf <Action>(NewFile)
+map <leader>nd <Action>(NewDir)
+map <leader>re <Action>(RenameFile)
+map <leader>of <Action>(OpenFile)
+map <leader>ri <Action>(RestartIde)
+
+"format on save
+autocmd BufWritePre * :action ReformatCode
+"autocmd IdeaVimEnter * :command! W :write | :action ReformatCode
+cabbrev w <c-r>=(getcmdtype()==':' && getcmdpos()==1 ? 'W' : 'w')<CR>
